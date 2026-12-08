@@ -37,7 +37,9 @@ noncomputable def minimumUniversalComparisonCardinal : Cardinal.{0} :=
 /-- Shared, fully expanded specification of the radial envelope.
 Elaborate the proposition once, in a proof-free module, so the two
 replay environments cannot select different definitionally equal
-typeclass instances. Its body is itself a Comparator target. -/
+typeclass instances. The radial envelope is a supporting result outside
+`comparator-cardinal-registry.json`: neither this definition nor
+`radial_envelope` is a separately compared declaration in this submission. -/
 def RadialEnvelopeStatement : Prop :=
   ∀ g : ℕ → ℕ, ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
     Transcendental ℂ[X] f ∧ Tendsto (maxModulus f) atTop atTop ∧
