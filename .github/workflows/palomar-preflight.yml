@@ -1,0 +1,23 @@
+name: Palomar cardinal theorem preflight
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_maintainer:
+        description: "I confirm that I am a responsible author or maintainer of this formalization"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: inputs.confirm_maintainer
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: Svyable/erdos-514-palomar
+      commit: ef7c9d8a1409fbe2ce10ced1a113448da1576b6f
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: cardproof001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-cardinal-registry.json","formalization_metadata_path":"palomar/cardinal/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
