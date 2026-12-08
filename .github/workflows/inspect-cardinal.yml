@@ -1,0 +1,56 @@
+name: Inspect cardinal publication closure
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/inspect-cardinal.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ef7c9d8a1409fbe2ce10ced1a113448da1576b6f
+          persist-credentials: false
+      - name: Scan all tracked Lean sources and compute local import closure
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          files = [pathlib.Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p]
+          lean = {p for p in files if p.suffix == '.lean'}
+          def strip_comments(s):
+              out = []; i = 0; depth = 0
+              while i < len(s):
+                  if s.startswith('/-',i):
+                      depth += 1; i += 2
+                  elif depth and s.startswith('-/',i):
+                      depth -= 1; i += 2
+                  elif depth:
+                      if s[i] == '\n': out.append('\n')
+                      i += 1
+                  elif s.startswith('--',i):
+                      j=s.find('\n',i); i=len(s) if j<0 else j
+                  else:
+                      out.append(s[i]); i += 1
+              return ''.join(out)
+          closure=set()
+          def visit(p):
+              if p in closure: return
+              assert p in lean, p
+              closure.add(p)
+              s=strip_comments(p.read_text())
+              for line in s.splitlines():
+                  m=re.match(r'^\s*(?:(?:public|private|meta)\s+)*import\s+(.+)$',line)
+                  if not m: continue
+                  for name in m.group(1).split():
+                      q=pathlib.Path(name.replace('.','/')+'.lean')
+                      if q in lean: visit(q)
+          for p in ('CardinalRegistryChallenge.lean','CardinalSolution.lean'): visit(pathlib.Path(p))
+          for p in sorted(lean):
+              s=p.read_text()
+              if not re.match(r'^\s*module\b',strip_comments(s)) or len(s.splitlines())>10000:
+                  print('SOURCE_VIOLATION', p, 'in_closure='+str(p in closure))
+          for p in sorted(closure): print('KEEP_LEAN',p)
+          print('TOTAL_LEAN',len(lean),'CLOSURE_LEAN',len(closure))
+          PY
