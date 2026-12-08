@@ -15,7 +15,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: Svyable/erdos-514-palomar
-      commit: ef7c9d8a1409fbe2ce10ced1a113448da1576b6f
+      commit: 51c8250132b3d67bb4e1aa43eb2840309ff56476
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
       request_id: cardproof001
       mode: full
