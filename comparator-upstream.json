@@ -1,0 +1,24 @@
+{
+  "challenge_module": "UpstreamChallenge",
+  "solution_module": "UpstreamSolution",
+  "theorem_names": [
+    "Erdos514.erdos_514.parts.i",
+    "Erdos514.erdos_514.variants.hayman",
+    "Erdos514.erdos_514.parts.iii",
+    "Erdos514.erdos_514.variants.fixed_comparison",
+    "Erdos514.erdos_514.variants.cardinal_threshold"
+  ],
+  "definition_names": [
+    "Erdos514.IsPathToInfinity",
+    "Erdos514.maxModulus",
+    "Erdos514.IsOfInfiniteOrder",
+    "Erdos514.HasFiniteOrderOnAsymptoticPaths",
+    "Erdos514.minimumDominatingCardinal",
+    "Erdos514.minimumUniversalComparisonCardinal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

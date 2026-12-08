@@ -1,0 +1,8 @@
+module
+
+public import Erdos514.CardinalThreshold
+
+#print axioms Erdos514.DominatingThreshold.dominatingNumber_isLeast
+#print axioms Erdos514.DominatingThreshold.universalNumber_isLeast
+#print axioms Erdos514.DominatingThreshold.universalNumber_le_dominatingNumber
+#print axioms Erdos514.DominatingThreshold.exact_cardinal_threshold

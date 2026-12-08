@@ -1,0 +1,7 @@
+# Countable menu of comparison functions
+
+Suppose F_i : R → R tends to +∞ for every natural i. For each u, let D(u) be the infimum of the set consisting of max(1,u) together with max(1,F_i(u)) for indices satisfying F_i(u) ≥ i. This nonempty set is bounded below by 1. For each fixed i, eventually F_i(u) ≥ max(1,i), hence D(u) ≤ F_i(u). For any real L, choose natural N ≥ L. The finitely many indices i<N all satisfy F_i(u) ≥ L for sufficiently large u; each admitted candidate with i≥N already satisfies this inequality, and the cap also exceeds L when u≥L. Thus D(u)→∞.
+
+Apply the already verified prescribed-comparison theorem to D. It provides one entire algebraically transcendental f defeating every positive power, with arbitrarily small D-comparison ratios arbitrarily late on every escaping path. Eventually D(M_f(|γ(t)|)) ≤ F_i(M_f(|γ(t)|)), with D≥1. Hence the same witness defeats every F_i.
+
+Consequently allowing an index from any fixed countable menu to depend on f does not recover a universal growth guarantee. This is a corollary of the prescribed-comparison theorem and elementary diagonalization, not a claim of novelty. The unrestricted adaptive comparison is a different quantifier order. PR #5 passed Lean and standard-axiom checks in run 47587327069 and was merged. Public exact liminf and explicit negation statements are now included in the independent Comparator specification; see current CI.

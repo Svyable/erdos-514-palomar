@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The dominating number and universal growth comparisons for entire functions"
+  description: >-
+    A proposed original cardinal-characteristic classification extending
+    Erdős Problem 514(iii). The minimum cardinality of a fixed family of
+    divergent comparisons, with a member and an escaping path selectable
+    after the transcendental entire function is given, equals the dominating
+    number of the continuum. A single transcendental entire function defeats
+    every member of a smaller family on every escaping path, and also every
+    positive real power comparison. The classical fixed-comparison result,
+    path existence and radial-envelope antecedents are not claimed as new.
+    Targeted searches found no exact antecedent of the cardinal classification;
+    historical priority and independent human review remain open.
+  authors: ["Sven Hardy Benson"]
+  responsible_maintainers: ["Sven Hardy Benson"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CV", "math.LO"]
+  msc2020: ["30D15", "30D20", "03E17"]
+
+sources:
+  - title: "The dominating number and universal growth comparisons for entire functions"
+    authors: ["Sven Hardy Benson"]
+    type: "original-proof"
+    relationship: "other"
+    location: "https://github.com/Svyable/erdos-514/blob/main/paper/dominating-number-menu.tex"
+    note: "Proposed first presentation in this research project of the exact cardinal classification and simultaneous small-menu obstruction. Original-proof is a provisional origin classification subject to author confirmation and external priority review; it is not a claim of established historical priority."
+  - title: "Erdős Problem #514"
+    id: "https://www.erdosproblems.com/514"
+    type: "web discussion"
+    relationship: "background"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    note: "The cardinal menu question is an extension, not attributed to Erdős."
+  - title: "On the growth of integral functions on asymptotic paths"
+    authors: ["W. K. Hayman"]
+    type: "paper"
+    location: "J. Indian Math. Soc. (N.S.) 24 (1960), 251–264"
+    relationship: "background"
+    note: "Theorem 2 supplies a stronger classical analytic envelope; no claim of originality for the classical fixed-comparison obstruction."
+  - title: "Research problems in function theory"
+    authors: ["W. K. Hayman", "E. F. Lingham"]
+    id: "arXiv:1809.07200"
+    type: "book"
+    relationship: "background"
+    note: "Problem 2.6 records the path theorem attributed to Boas and Hayman's envelope."
+  - title: "Revised note on the fixed-comparison reading of Erdős 514"
+    authors: ["Yuta Oriike"]
+    type: "web discussion"
+    location: "https://github.com/yuta0x89/ErdosProblems/blob/main/notes/514/erdos_514_third_question_forum_note_revised.tex"
+    relationship: "background"
+    note: "Prior fixed-comparison negative result and historical attribution to Hayman."
+  - title: "Combinatorial cardinal characteristics of the continuum"
+    authors: ["Andreas Blass"]
+    id: "https://doi.org/10.1007/978-1-4020-5764-9_7"
+    type: "paper"
+    relationship: "background"
+    note: "Standard dominating number; no claim of new set-theoretic machinery."
+related_formalizations:
+  - id: "https://github.com/hongjin-he/erdos-lean/tree/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514"
+    relationship: "builds-on"
+    note: "Attributed Lean proof of the classical path theorem used as an input."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8514"
+    relationship: "adapts"
+    note: "Original problem definitions, credited to Formal Conjectures authors."
+
+status:
+  scope: >-
+    The three selected declarations were proved in CardinalSolution.lean.
+    A previous author-side independent kernel replay succeeded at the
+    revision recorded by GitHub Actions run 47951397538. This submission
+    changes the statement harness to a standalone Mathlib-only module;
+    full preflight and fresh exact-snapshot replay are pending.
+    The separate four-threshold theorem and part (ii) are not submitted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude", "ChatGPT"]
+      tool_setup: "AI-assisted mathematical research, proof construction, Lean formalization, CI diagnostics and independent kernel replay under maintainer direction."
+  notes: "AI materially contributed to research and proofs. No independent human referee review of the full mathematical result is claimed."
+
+fidelity:
+  divergences: >-
+    The cardinal invariants use Cardinal.{0} and Type-valued index families.
+    Entire means complex differentiable everywhere; transcendence means
+    algebraic transcendence over the polynomial ring. The escaping path is
+    continuous with modulus tending to infinity. The small-menu assertion
+    includes maximum-modulus divergence and explicitly expresses arbitrarily
+    late quotients below every positive number, rather than real-valued
+    filter liminf, whose default value can be misleading. Eventual
+    nonnegativity makes this equivalent to lower limit zero.
+
+review:
+  status: "Author-side Lean and independent kernel replay at earlier revision; external registry and human priority review pending"
+  notes: "https://github.com/Svyable/erdos-514/actions/runs/47951397538 ; research/PriorityRefereeReview.md. No registry acceptance, endorsement or confirmed priority."
+
+alignment:
+  namespace: "Erdos514.CardinalPublication"
+  statements:
+    - source: "Minimum universal comparison cardinal equals the dominating number"
+      lean: "Erdos514.CardinalPublication.exact_cardinal_threshold"
+      module: "CardinalSolution"
+      status: "proved"
+    - source: "One entire function defeats every comparison in any smaller family on every escaping path"
+      lean: "Erdos514.CardinalPublication.small_menu_exact_liminf"
+      module: "CardinalSolution"
+      status: "proved"
+    - source: "The same witness also defeats all positive powers"
+      lean: "Erdos514.CardinalPublication.small_menu_and_all_powers"
+      module: "CardinalSolution"
+      status: "proved"
+
+acknowledgements: "Boas, W. K. Hayman, Yuta Oriike, HongJin HE, Paul Erdős, Thomas Bloom, Andreas Blass, Mathlib and the Formal Conjectures authors."

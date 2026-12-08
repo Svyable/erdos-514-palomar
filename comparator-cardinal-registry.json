@@ -1,0 +1,24 @@
+{
+  "challenge_module": "CardinalRegistryChallenge",
+  "solution_module": "CardinalSolution",
+  "theorem_names": [
+    "Erdos514.CardinalPublication.exact_cardinal_threshold",
+    "Erdos514.CardinalPublication.small_menu_exact_liminf",
+    "Erdos514.CardinalPublication.small_menu_and_all_powers"
+  ],
+  "definition_names": [
+    "Erdos514.IsPathToInfinity",
+    "Erdos514.maxModulus",
+    "Erdos514.CardinalPublication.minimumDominatingCardinal",
+    "Erdos514.CardinalPublication.minimumUniversalComparisonCardinal",
+    "Erdos514.CardinalPublication.CardinalEqualityStatement",
+    "Erdos514.CardinalPublication.SmallMenuStatement",
+    "Erdos514.CardinalPublication.SmallMenuAndPowersStatement"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

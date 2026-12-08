@@ -1,0 +1,7 @@
+# Length estimate: separate scope
+
+The original registry asks about path length separately from the comparison-function question (https://www.erdosproblems.com/514). The relevant classical references are Lewis–Rossi–Weitsman, *On the growth of subharmonic functions along paths*, Ark. Mat. 22 (1984), 109–119, DOI https://doi.org/10.1007/BF02384375; and Wu, *Length of paths for subharmonic functions*, JLMS (2) 32 (1985), 497–505, DOI https://doi.org/10.1112/jlms/s2-32.3.497.
+
+The literature summary at https://erdosproblems.ai/wiki/library/analysis/chojecki_2026_note_erdos_path_problem_transcendental_entire describes Chojecki's application of the weighted-length theorem: apply it to u=max(log|f|,-1). If the resulting path has finite weighted arclength integral I_delta = integral exp(-delta u) ds for every delta>0, the length of its initial segment up to first exit of a disk of radius R is at most max(e^-1,M_f(R))^delta I_delta by the maximum-modulus principle. This yields O(M_f(R)^delta) for every delta>0, on one path. The argument is conditional on the cited weighted-integrability result; it is not a formal proof of that analytic theorem. The part-(i) proof imported here does not supply that weighted length bound.
+
+Do not infer a bound for the entire infinite curve from a first-exit bound, or claim the length question has been independently formalized. The third question's fixed and adaptive comparison quantifiers are distinct from length.

@@ -1,0 +1,6 @@
+module
+
+public import Erdos514.AdaptiveComparison
+
+#print axioms Erdos514.AdaptiveComparison.exists_adaptive_comparison
+#print axioms Erdos514.AdaptiveComparison.adaptive_comparison_of_path

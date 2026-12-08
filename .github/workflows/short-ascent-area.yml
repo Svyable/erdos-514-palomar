@@ -1,0 +1,32 @@
+name: Short ascent area audit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  short-ascent-area:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Check annular-area reductions and standard axioms
+        run: |
+          set -o pipefail
+          lake build Erdos514.ShortAscentArea
+          lake env lean research/ShortAscentAreaAudit.lean | tee short-ascent-area-audit.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path('short-ascent-area-audit.txt').read_text()
+          groups = re.findall(r'depends on axioms: \[(.*?)\]', s, flags=re.S)
+          assert len(groups) == 2, s
+          for group in groups:
+              assert set(x.strip() for x in group.split(',') if x.strip()) <= {'propext', 'Classical.choice', 'Quot.sound'}, group
+          PY
