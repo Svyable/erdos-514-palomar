@@ -1,7 +1,0 @@
-module
-
-public import Erdos514.LocalizedEnvelope
-
-#print axioms Erdos514.LocalizedEnvelope.SpikeFamily.transcendental_sum
-#print axioms Erdos514.LocalizedEnvelope.envelope_of_localized_spikes
-#print axioms Erdos514.LocalizedEnvelope.dominating_of_universal_of_localized_spikes

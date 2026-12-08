@@ -1,6 +1,6 @@
 name = "Erdos514"
 version = "0.1.0"
-defaultTargets = ["Erdos514", "Challenge", "Solution", "DirectProof"]
+defaultTargets = ["CardinalSolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,10 +15,6 @@ rev = "v4.35.0-rc2"
 name = "Erdos514"
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
-
-[[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
 
@@ -27,20 +23,8 @@ name = "DirectProof"
 roots = ["DirectProof"]
 
 [[lean_lib]]
-name = "CardinalChallenge"
-roots = ["CardinalChallenge"]
-
-[[lean_lib]]
 name = "CardinalSolution"
 roots = ["CardinalSolution"]
-
-[[lean_lib]]
-name = "UpstreamChallenge"
-roots = ["UpstreamChallenge"]
-
-[[lean_lib]]
-name = "UpstreamSolution"
-roots = ["UpstreamSolution"]
 
 [[lean_lib]]
 name = "CardinalRegistryChallenge"

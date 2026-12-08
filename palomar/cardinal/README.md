@@ -14,8 +14,8 @@ The repository's [previous independent kernel replay](https://github.com/Svyable
 
 ## Submission instructions
 
-- Repository: Svyable/erdos-514.
-- Commit: exact full public Git commit SHA of the final verified snapshot. The connected API has returned 64-character identifiers for this repository; Palomar requires 40 hex characters. Obtain and verify the actual SHA from the public GitHub UI or a local clone; do not truncate an identifier.
+- Repository: Svyable/erdos-514-palomar.
+- Commit: full SHA-1 of the scoped, verified submission revision. The original SHA-1 export is preserved as the parent; the publication subset intentionally excludes unrelated Lean sources and other Comparator configurations.
 - Project: repository root.
 - Comparator: comparator-cardinal-registry.json.
 - Metadata: palomar/cardinal/formalization.yaml.
