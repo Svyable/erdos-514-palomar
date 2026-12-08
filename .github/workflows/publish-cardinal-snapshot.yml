@@ -1,0 +1,74 @@
+name: Publish verified cardinal theorem
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-cardinal-snapshot.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: fcb7a3fe15b88b03b2fc3d32cd69035e2d2b26e863b39b154cc3befd2e0c120a
+      EXPECTED: ef7c9d8a1409fbe2ce10ced1a113448da1576b6f
+      EXPORTER_REV: 6d795a5f5d6f684390ad90f16c2986ca6d5f919790bc676d92a6da45a8d823f9
+    steps:
+      - name: Retrieve exact public source and original PR 35 exporter
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/cardinal-publication"
+          mkdir "$root"
+          git init -q --object-format=sha256 "$root/source"
+          git -C "$root/source" remote add origin https://github.com/Svyable/erdos-514.git
+          git -C "$root/source" fetch --no-tags --depth=1 origin "$SOURCE" "$EXPORTER_REV"
+          test "$(git -C "$root/source" rev-parse "$SOURCE^{commit}")" = "$SOURCE"
+          git -C "$root/source" show "$EXPORTER_REV:scripts/export-palomar-sha1.sh" > "$root/export.sh"
+          git -C "$root/source" checkout --detach "$SOURCE"
+          cd "$root/source"
+          first=$(bash "$root/export.sh" "$SOURCE" "$root/first")
+          second=$(bash "$root/export.sh" "$SOURCE" "$root/second")
+          test "$first" = "$EXPECTED"
+          test "$second" = "$EXPECTED"
+          test "$(git -C "$root/first" rev-parse --show-object-format)" = sha1
+          python3 - "$SOURCE" "$root/first" "$root/second" <<'PY'
+          import subprocess, sys, hashlib
+          def inventory(repo, revision):
+              entries = subprocess.check_output(['git','-C',repo,'ls-tree','-r','-z',revision])
+              result = {}
+              for entry in entries.split(b'\0'):
+                  if not entry:
+                      continue
+                  meta, path = entry.split(b'\t', 1)
+                  mode, kind, oid = meta.split()
+                  assert kind == b'blob'
+                  data = subprocess.check_output(['git','-C',repo,'cat-file','blob',oid.decode()])
+                  result[path] = (mode, hashlib.sha256(data).hexdigest())
+              return result
+          expected = inventory('.',sys.argv[1])
+          assert len(expected) == 175
+          for repo in sys.argv[2:]:
+              assert inventory(repo,'HEAD') == expected
+          print('All 175 tracked paths, modes and content hashes match both exports.')
+          PY
+      - name: Publish exact SHA-1 commit on dedicated branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cardinal-publication/first"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git remote add publication "https://github.com/${GITHUB_REPOSITORY}.git"
+          gh auth setup-git
+          existing=$(git ls-remote publication refs/heads/cardinal-verified | cut -f1)
+          if [ -n "$existing" ]; then
+            test "$existing" = "$EXPECTED"
+          else
+            git push publication HEAD:refs/heads/cardinal-verified
+          fi
+          test "$(git ls-remote publication refs/heads/cardinal-verified | cut -f1)" = "$EXPECTED"
+          printf 'Published exact SHA-1 commit %s on cardinal-verified\n' "$EXPECTED" | tee -a "$GITHUB_STEP_SUMMARY"
