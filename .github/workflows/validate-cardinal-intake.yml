@@ -1,0 +1,60 @@
+name: Validate corrected cardinal intake
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/validate-cardinal-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 51c8250132b3d67bb4e1aa43eb2840309ff56476
+          persist-credentials: false
+      - name: Validate source limits and scope
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,subprocess,json
+          paths=[pathlib.Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p]
+          def first_token(s):
+              i=0
+              while i<len(s):
+                  if s[i].isspace(): i+=1
+                  elif s.startswith('--',i):
+                      j=s.find('\n',i); i=len(s) if j<0 else j+1
+                  elif s.startswith('/-',i):
+                      depth=1; i+=2
+                      while i<len(s) and depth:
+                          if s.startswith('/-',i): depth+=1; i+=2
+                          elif s.startswith('-/',i): depth-=1; i+=2
+                          else: i+=1
+                      assert not depth, 'unclosed comment'
+                  else: return re.match(r'\w+',s[i:]).group()
+          lean=[p for p in paths if p.suffix=='.lean']
+          assert len(lean)==43
+          for p in lean:
+              assert not p.is_symlink(), p
+              s=p.read_text(encoding='utf-8-sig')
+              assert first_token(s)=='module', p
+              assert len(s.splitlines())<=10000,p
+          cfgs=[p for p in paths if p.name.startswith('comparator') and p.suffix=='.json']
+          assert len(cfgs)==1 and cfgs[0].name=='comparator-cardinal-registry.json'
+          c=json.loads(cfgs[0].read_text())
+          p=pathlib.Path(c['challenge_module']+'.lean')
+          assert p.stat().st_size<=102400 and len(p.read_text().splitlines())<=1000
+          print('All 43 Lean files pass module, line-count and symlink checks; one Comparator configuration; Challenge within limits.')
+          PY
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Enable sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Replay all three exact theorems and seven definitions
+        run: bash scripts/verify-comparator.sh comparator-cardinal-registry.json
