@@ -42,7 +42,7 @@ def superlevel (g : ℂ → ℂ) (K : ℝ) : Set ℂ := {z | K < ‖g z‖}
 
 /-- The tract of `g` at level `K` through `z₀`: the connected component of
 `{z | K < ‖g z‖}` containing `z₀` (empty if `‖g z₀‖ ≤ K`). -/
-def tract (g : ℂ → ℂ) (K : ℝ) (z₀ : ℂ) : Set ℂ := connectedComponentIn (superlevel g K) z₀
+noncomputable def tract (g : ℂ → ℂ) (K : ℝ) (z₀ : ℂ) : Set ℂ := connectedComponentIn (superlevel g K) z₀
 
 lemma mem_superlevel {g : ℂ → ℂ} {K : ℝ} {z : ℂ} : z ∈ superlevel g K ↔ K < ‖g z‖ := Iff.rfl
 

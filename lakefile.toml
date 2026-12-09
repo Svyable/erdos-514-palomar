@@ -1,6 +1,6 @@
 name = "Erdos514"
 version = "0.1.0"
-defaultTargets = ["CardinalSolution"]
+defaultTargets = ["Erdos514", "ThresholdSpectrumChallenge"]
 
 [leanOptions]
 autoImplicit = false
@@ -13,19 +13,8 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "Erdos514"
+roots = ["Erdos514.TukeyThreshold"]
 
 [[lean_lib]]
-name = "Solution"
-roots = ["Solution"]
-
-[[lean_lib]]
-name = "DirectProof"
-roots = ["DirectProof"]
-
-[[lean_lib]]
-name = "CardinalSolution"
-roots = ["CardinalSolution"]
-
-[[lean_lib]]
-name = "CardinalRegistryChallenge"
-roots = ["CardinalRegistryChallenge"]
+name = "ThresholdSpectrumChallenge"
+roots = ["ThresholdSpectrumChallenge"]

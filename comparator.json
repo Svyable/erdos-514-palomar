@@ -1,0 +1,41 @@
+{
+  "challenge_module": "ThresholdSpectrumChallenge",
+  "solution_module": "Erdos514.TukeyThreshold",
+  "theorem_names": [
+    "Erdos514.SmallMenu.feasible_sizes_eq",
+    "Erdos514.GrowthThreshold.weak_sizes_eq",
+    "Erdos514.TukeyThreshold.strongResist_sizes_eq",
+    "Erdos514.TukeyThreshold.weakResist_sizes_eq",
+    "Erdos514.TukeyThreshold.four_thresholds"
+  ],
+  "definition_names": [
+    "Erdos514.IsPathToInfinity",
+    "Erdos514.maxModulus",
+    "Erdos514.DominatingThreshold.Dominating",
+    "Erdos514.DominatingThreshold.UniversalMenu",
+    "Erdos514.DominatingThreshold.dominatingSizes",
+    "Erdos514.DominatingThreshold.universalSizes",
+    "Erdos514.DominatingThreshold.dominatingNumber",
+    "Erdos514.DominatingThreshold.universalNumber",
+    "Erdos514.GrowthThreshold.UnboundedFamily",
+    "Erdos514.GrowthThreshold.WeakMenu",
+    "Erdos514.GrowthThreshold.unboundedSizes",
+    "Erdos514.GrowthThreshold.weakSizes",
+    "Erdos514.GrowthThreshold.boundingNumber",
+    "Erdos514.GrowthThreshold.weakNumber",
+    "Erdos514.TukeyThreshold.StrongSuccess",
+    "Erdos514.TukeyThreshold.WeakSuccess",
+    "Erdos514.TukeyThreshold.StrongResistant",
+    "Erdos514.TukeyThreshold.WeakResistant",
+    "Erdos514.TukeyThreshold.strongResistSizes",
+    "Erdos514.TukeyThreshold.weakResistSizes",
+    "Erdos514.TukeyThreshold.strongResistNumber",
+    "Erdos514.TukeyThreshold.weakResistNumber"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

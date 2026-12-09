@@ -1,24 +1,41 @@
-# The dominating number and universal growth comparisons for entire functions
+# Four cardinal thresholds for escaping-path growth
 
 Sven Hardy Benson, with material AI assistance from Claude and ChatGPT.
 
-This is the dedicated Palomar publication of the exact cardinal classification and simultaneous small-menu obstruction, extending Erdős Problem 514(iii). It contains the substantive proof development, not merely a wrapper. The minimum cardinality of a universal family of divergent comparison functions equals the dominating number of the continuum.
+A comparison is a function Φ tending to positive infinity. Given a transcendental
+entire function f, a successful path compares |f(z)| with Φ(M_f(|z|)).
+Sustained success means their quotient tends to infinity. Intermittent success
+means the quotient is unbounded arbitrarily late on a single escaping path,
+and additionally |f| must tend to infinity along that path. These are different:
+dropping the latter condition allows paths to visit successively farther
+maximum-modulus points without keeping |f| large between visits.
 
-- [Manuscript](paper/dominating-number-menu.tex)
-- [Priority and provenance review](research/PriorityRefereeReview.md)
-- [Attribution and registry metadata](palomar/cardinal/formalization.yaml)
-- [Comparator configuration](comparator-cardinal-registry.json)
+| Families | Sustained success | Intermittent success |
+| --- | --- | --- |
+| Menus: each entire function can choose a comparison and path | 𝔡 | 𝔟 |
+| Resistant families: each comparison is defeated by some member, for all paths | 𝔟 | 𝔡 |
 
-## Scope and reproducibility
+These four numbers are the minima. The selected theorems identify the full
+sets of feasible sizes with those for dominating and unbounded families in
+Baire space. The quantifier order fixes each indexed family before the
+adversarial choice; repetition of indexed family members is permitted.
 
-The parent SHA-1 export ef7c9d8a1409fbe2ce10ced1a113448da1576b6f is preserved in this repository. This submission retains all 43 Lean files in the local transitive import closure of CardinalRegistryChallenge and CardinalSolution, with their contents and file modes unchanged. It retains the original toolchain, manifest, license, imported proof notice and selected research documentation. Unrelated path-length research, including the non-module Riemann mapping port and its audit, is excluded from this submission and remains in the original [research repository](https://github.com/Svyable/erdos-514). The Lake targets are narrowed to those retained. Only one Comparator configuration remains. No theorem or proof is rewritten and no check is disabled.
+## Scope and replay
 
-Run:
+This snapshot takes byte-identical Lean sources and pins from
+[Svyable/erdos-514 PR #92](https://github.com/Svyable/erdos-514/pull/92) at
+`508aa744ab2399aeff1ea0aa41487b32efb50272ef968d297a6271aa4d1a6728`.
+It contains the substantive Lean proof, not an external wrapper. The one
+Comparator config selects five theorems and 22 definitions. It does not
+select the path-length theorem or claim to solve a new question of Erdős.
+The [earlier registered entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-08-000076&version=1)
+covers the sustained-menu minimum and two obstructions, not this full matrix.
 
-    lake exe cache get
-    lake build CardinalSolution
-    bash scripts/verify-comparator.sh comparator-cardinal-registry.json
+    lake build Erdos514.TukeyThreshold ThresholdSpectrumChallenge
+    lake env lean research/ThresholdSpectrumAudit.lean
+    bash scripts/verify-comparator.sh comparator.json
 
-Earlier exact statement replay: https://github.com/Svyable/erdos-514/actions/runs/48022882446. Independent Lean, NanoDa and con-ron kernel acceptance at the parent proof source is documented there. A fresh replay of this scoped revision is required before registration. No historical priority, human peer review or registry acceptance is claimed.
-
-Apache-2.0. See the metadata and imported part-(i) NOTICE for credit to Boas, Hayman, Oriike, HongJin HE, Blass, Formal Conjectures authors and Mathlib. The classical fixed-comparison result is not claimed as new.
+The last command requires the external checkers available in Comparator CI.
+[Independent replay of the pinned research source](https://github.com/Svyable/erdos-514/actions/runs/48142157970)
+passed. See the metadata and imported notices for sources, attribution, and AI
+assistance. No claim of historical priority or independent human review.
